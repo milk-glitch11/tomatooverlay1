@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Tomato Overlay</title>
+
+<style>
+body {
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.tomato {
+  position: absolute;
+  font-size: 70px;
+  animation: bounce 1.2s infinite ease-in-out;
+}
+
+@keyframes bounce {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-25px); }
+  100% { transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<script src="https://unpkg.com/tmi.js@1.8.5/dist/tmi.min.js"></script>
+
+<script>
+const faces = ["🍅","😄🍅","😜🍅","😵‍💫🍅","🤪🍅"];
+let tomatoes = [];
+
+const client = new tmi.Client({
+  channels: ["YOUR_CHANNEL"]
+});
+
+client.connect();
+
+client.on("message", (channel, tags, message, self) => {
+  if (self) return;
+
+  if (message.toLowerCase() === "!hello") {
+    spawnTomato();
+  }
+});
+
+function spawnTomato() {
+  const el = document.createElement("div");
+  el.className = "tomato";
+
+  el.textContent = faces[Math.floor(Math.random() * faces.length)];
+
+  el.style.left = Math.random() * window.innerWidth + "px";
+  el.style.top = Math.random() * window.innerHeight + "px";
+
+  document.body.appendChild(el);
+
+  setTimeout(() => el.remove(), 10000);
+}
+</script>
+
+</body>
+</html>
